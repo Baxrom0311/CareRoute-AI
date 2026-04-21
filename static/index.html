@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareRoute AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">AI Triage Navigator</p>
+          <h1>CareRoute AI</h1>
+          <p class="hero-copy">
+            Simptomlardan xavf darajasini baholab, to'g'ri doktorga va yaqin
+            klinikaga yo'naltiradigan MVP.
+          </p>
+        </div>
+        <div class="warning-banner">
+          <strong>Safety:</strong> Ko'krak og'rig'i, nafas qisilishi, hushdan
+          ketish yoki kuchli qon ketishda chatni kutmang.
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel controls">
+          <div class="panel-head">
+            <p class="panel-kicker">Location</p>
+            <h2>Clinic Search</h2>
+          </div>
+          <label class="field">
+            <span>Shahar</span>
+            <select id="citySelect"></select>
+          </label>
+          <button id="geoButton" class="secondary-button" type="button">
+            Browser location ishlatish
+          </button>
+          <p id="llmStatus" class="muted"></p>
+          <p id="geoStatus" class="muted">
+            Geolokatsiya ixtiyoriy. Tanlanmasa demo city dataset ishlaydi.
+          </p>
+
+          <div class="panel-head compact">
+            <p class="panel-kicker">Quick Start</p>
+            <h2>Starter Symptoms</h2>
+          </div>
+          <div id="starterPrompts" class="chips"></div>
+        </section>
+
+        <section class="panel conversation">
+          <div class="panel-head">
+            <p class="panel-kicker">Conversation</p>
+            <h2>Symptom Chat</h2>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm" class="composer">
+            <textarea
+              id="messageInput"
+              rows="3"
+              placeholder="Masalan: 3 kundan beri yo'tal va isitmam bor"
+            ></textarea>
+            <button id="sendButton" class="primary-button" type="submit">
+              Yuborish
+            </button>
+          </form>
+        </section>
+
+        <aside class="panel insights">
+          <div class="panel-head">
+            <p class="panel-kicker">Snapshot</p>
+            <h2>Triage Panel</h2>
+          </div>
+          <div class="progress-card">
+            <div class="progress-label-row">
+              <span>Assessment progress</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <p id="complaintLabel" class="muted">Asosiy simptom hali kiritilmadi.</p>
+          </div>
+
+          <div id="triageCard" class="triage-card empty">
+            Hozircha yakuniy triage yo'q. Chatni boshlang.
+          </div>
+
+          <div class="panel-head compact">
+            <p class="panel-kicker">Captured Facts</p>
+            <h2>Structured Data</h2>
+          </div>
+          <div id="factsList" class="facts-list"></div>
+
+          <div class="panel-head compact">
+            <p class="panel-kicker">Live Hypotheses</p>
+            <h2>Possible Conditions</h2>
+          </div>
+          <div id="hypothesisList" class="hypothesis-list">
+            <p class="muted">Chat davomida eng ehtimolli holatlar shu yerda yangilanadi.</p>
+          </div>
+
+          <div class="panel-head compact">
+            <p class="panel-kicker">Recommended Clinics</p>
+            <h2>Nearby Options</h2>
+          </div>
+          <div id="clinicList" class="clinic-list">
+            <p class="muted">Final triage chiqqach klinika tavsiyalari shu yerda ko'rinadi.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
